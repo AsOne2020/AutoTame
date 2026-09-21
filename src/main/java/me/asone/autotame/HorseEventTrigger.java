@@ -23,11 +23,12 @@ package me.asone.autotame;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.InteractionHand;
 
-//#if MC >= 12111
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
-//#else
-//$$ import net.minecraft.world.entity.animal.horse.AbstractHorse;
-//#endif
+import net.minecraft.world.phys.EntityHitResult;
+//?} else {
+/*import net.minecraft.world.entity.animal.horse.AbstractHorse;
+*///?}
 
 public class HorseEventTrigger {
 	private static long statusTime = -1, ridingTime = -1;
@@ -77,7 +78,10 @@ public class HorseEventTrigger {
 		Minecraft client = Minecraft.getInstance();
 
 		if (!client.player.getMainHandItem().isEmpty() || !horse.isAlive()) return;
-
-		client.gameMode.interact(client.player, horse, InteractionHand.MAIN_HAND);
+		//? if <26.1 {
+		/*client.gameMode.interact(client.player, horse, InteractionHand.MAIN_HAND);
+		*///?} else {
+		client.gameMode.interact(client.player, horse, new EntityHitResult(horse,horse.position()),InteractionHand.MAIN_HAND);
+		 //?}
 	}
 }

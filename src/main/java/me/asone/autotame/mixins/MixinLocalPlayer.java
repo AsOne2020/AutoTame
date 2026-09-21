@@ -29,22 +29,22 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-//#if MC >= 12111
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
-//#else
-//$$ import net.minecraft.world.entity.animal.horse.AbstractHorse;
-//#endif
+//?} else {
+/*import net.minecraft.world.entity.animal.horse.AbstractHorse;
+*///?}
 
 @Mixin(LocalPlayer.class)
 public class MixinLocalPlayer {
 
 
 	@Inject(
-			//#if MC <= 11502
-			//$$ method = "stopRiding",
-			//#else
+			//? if <=1.15.2 {
+			/*method = "stopRiding",
+			*///?} else {
 			method = "removeVehicle",
-			//#endif
+			//?}
 			at = @At("HEAD")
 	)
 	public void stopRidingHead(CallbackInfo ci) {

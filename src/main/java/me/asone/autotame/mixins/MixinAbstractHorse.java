@@ -26,11 +26,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-//#if MC >= 12111
+//? if >=1.21.11 {
 import net.minecraft.world.entity.animal.equine.AbstractHorse;
-//#else
-//$$ import net.minecraft.world.entity.animal.horse.AbstractHorse;
-//#endif
+//?} else {
+/*import net.minecraft.world.entity.animal.horse.AbstractHorse;
+*///?}
 
 @Mixin(AbstractHorse.class)
 public class MixinAbstractHorse {

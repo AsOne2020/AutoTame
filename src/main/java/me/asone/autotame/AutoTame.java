@@ -20,29 +20,29 @@
 
 package me.asone.autotame;
 
-//#if FABRIC
+//? if fabric {
 import net.fabricmc.api.ModInitializer;
-//#elseif FORGE
-//$$ import net.minecraftforge.fml.common.Mod;
-//#elseif NEOFORGE
-//$$ import net.neoforged.fml.common.Mod;
-//#endif
+//?} elif forge {
+/*import net.minecraftforge.fml.common.Mod;
+*///?} elif neoforge {
+/*import net.neoforged.fml.common.Mod;
+*///?}
 
 
-//#if FORGE_LIKE
-//$$ @Mod(AutoTame.MOD_ID)
-//#endif
+//? forgelike {
+/*@Mod(AutoTame.MOD_ID)
+*///?}
 public class AutoTame
-		//#if FABRIC
+		//? if fabric {
 		implements ModInitializer
-		//#endif
+		//?}
 {
 	public static final String MOD_ID = "autotame";
 
-	//#if FABRIC
+	//? if fabric {
 	@Override
 	public void onInitialize() {}
-	//#elseif FORGE_LIKE
-	//$$ public AutoTame() {}
-	//#endif
+	//?} elif forgelike {
+	/*public AutoTame() {}
+	*///?}
 }
