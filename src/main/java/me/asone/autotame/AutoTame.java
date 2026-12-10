@@ -29,7 +29,7 @@ import net.fabricmc.api.ModInitializer;
 *///?}
 
 
-//? forgelike {
+//? if forgelike {
 /*@Mod(AutoTame.MOD_ID)
 *///?}
 public class AutoTame
